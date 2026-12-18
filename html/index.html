@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>rs-crosshair</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="overlay"></div>
+    <div id="toast"></div>
+
+    <div id="panel" hidden>
+        <header>
+            <div class="title">
+                <span class="mark"></span>
+                <div>
+                    <h1>Crosshair</h1>
+                    <small>Pick a style, change the color and the size</small>
+                </div>
+            </div>
+            <label class="power">
+                <span id="power-text">ON</span>
+                <button id="power" class="switch" type="button" aria-label="Crosshair on/off"></button>
+            </label>
+            <button id="close" class="icon" type="button" aria-label="Close">&times;</button>
+        </header>
+
+        <div class="body">
+            <section class="left">
+                <div class="tabs" id="tabs">
+                    <button type="button" data-cat="all" class="on">All</button>
+                    <button type="button" data-cat="dots">Dots</button>
+                    <button type="button" data-cat="crosses">Crosses</button>
+                    <button type="button" data-cat="circles">Circles</button>
+                    <button type="button" data-cat="other">Other</button>
+                </div>
+                <div id="presets" class="grid"></div>
+            </section>
+
+            <section class="right">
+                <div class="preview" id="preview" data-bg="city">
+                    <div id="preview-x"></div>
+                    <div class="bgs" id="bgs">
+                        <button type="button" data-bg="city" class="on" title="City"></button>
+                        <button type="button" data-bg="sky" title="Sky"></button>
+                        <button type="button" data-bg="grass" title="Grass"></button>
+                        <button type="button" data-bg="dark" title="Dark"></button>
+                        <button type="button" data-bg="light" title="Light"></button>
+                    </div>
+                    <span class="zoom-label">Real size</span>
+                    <div class="zoom" id="zoom-x"></div>
+                </div>
+
+                <div class="controls">
+                    <div class="group">
+                        <h3>Shape</h3>
+                        <div class="shapes" id="shapes"></div>
+                    </div>
+
+                    <div class="group">
+                        <h3>Color</h3>
+                        <div class="colors" id="swatches"></div>
+                        <div class="color-row">
+                            <input id="hue" class="hue" type="range" min="0" max="360" step="1" aria-label="Color">
+                            <input id="hex" class="hex" type="text" maxlength="7" spellcheck="false" aria-label="Color code">
+                            <label class="check"><input id="rainbow" type="checkbox"> RGB</label>
+                        </div>
+                    </div>
+
+                    <div class="group sliders" id="sliders"></div>
+
+                    <div class="group">
+                        <h3>Outline color</h3>
+                        <div class="colors small" id="outline-swatches"></div>
+                    </div>
+
+                    <div class="group">
+                        <h3>Show crosshair</h3>
+                        <div class="segment" id="mode">
+                            <button type="button" data-mode="always">Always</button>
+                            <button type="button" data-mode="armed">Weapon in hand</button>
+                            <button type="button" data-mode="aiming">Only when aiming</button>
+                        </div>
+                        <label class="check row"><input id="hideInVehicle" type="checkbox"> Hide in vehicle</label>
+                        <label class="check row"><input id="hideDefault" type="checkbox"> Hide the GTA crosshair</label>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <span class="hint">Saved on your PC &middot; <b>/crosshair</b> to open &middot; <b>/crosshairtoggle</b> on/off</span>
+            <div>
+                <button id="reset" type="button" class="ghost">Reset</button>
+                <button id="done" type="button" class="primary">Done</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
